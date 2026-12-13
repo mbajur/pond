@@ -446,7 +446,7 @@ GEM
       disposable (>= 0.5.0, < 1.0.0)
       representable (>= 3.1.1, < 4)
       uber (< 0.2.0)
-    refract (1.1.0)
+    refract (1.2.0)
       prism
       zeitwerk
     regexp_parser (2.12.0)
