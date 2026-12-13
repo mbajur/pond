@@ -5,6 +5,10 @@ on:
   push:
     branches: [ main ]
 
+env:
+  # narray 0.6.1.2 (via kmeans-clusterer) fails to compile under GCC 15's default C23 mode
+  BUNDLE_BUILD__NARRAY: "--with-cflags=-std=gnu17"
+
 jobs:
   rspec:
     runs-on: ubuntu-latest
