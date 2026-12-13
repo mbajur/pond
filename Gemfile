@@ -41,7 +41,7 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing"
-gem "ruby-vips", "~> 2.3"
+gem "ruby-vips", "~> 2.3", require: false # loaded lazily; CI jobs without libvips still boot
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

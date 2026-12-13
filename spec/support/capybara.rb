@@ -5,6 +5,7 @@ Capybara.register_driver(:cuprite) do |app|
   opts = {
     window_size: [ 1200, 800 ],
     timeout: 60,
+    process_timeout: 30,
     inspector: true
   }
 
