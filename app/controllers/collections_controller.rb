@@ -1,5 +1,5 @@
 class CollectionsController < ApplicationController
-  before_action :authenticate_user!, only: %i[update destroy]
+  before_action :authenticate_user!, only: %i[new update destroy]
 
   def index
     ensure_public_profile!
@@ -28,6 +28,13 @@ class CollectionsController < ApplicationController
     Current.collection = @collection
 
     render Views::Collections::Show.new(collection: @collection, pins: @pins, pagy: @pagy)
+  end
+
+  def new
+    @collection = Collection.new
+    authorize @collection, :create?
+
+    render Views::Collections::New.new(collection: @collection)
   end
 
   def create

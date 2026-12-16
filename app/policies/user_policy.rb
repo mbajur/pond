@@ -3,10 +3,6 @@ class UserPolicy < ApplicationPolicy
     user.present? && record.id == user.id
   end
 
-  def add_collection?
-    update?
-  end
-
   def follow?
     user != record && user.present?
   end
