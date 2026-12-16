@@ -16,4 +16,6 @@
       <%= render Components::Collections::Collection.new(collection: @collection) %>
     </template>
   </turbo-stream>
+
+  <%= render "pins/refresh_collection_pins", collection: @pin.collection %>
 <% end %>

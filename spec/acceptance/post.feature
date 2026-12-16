@@ -40,6 +40,17 @@ Feature: Post
     Then I should see "1x1.jpg" connection
 
   @js
+  Scenario: creating text post while viewing a collection adds it to the list
+    Given "@admin" has "My Collection" collection
+    When I visit "My Collection" collection by "@admin"
+    And I click on the "+ Add" button
+    And I click on the "Text" link
+    And I fill in "post_text[content]" with "Live added post"
+    And I click on the "Save" button
+    Then I should see "Post was successfully created" flash message
+    And I should see "Live added post" connection
+
+  @js
   Scenario: updating a URL post
     Given "@admin" has "My Collection" collection
     Given "https://example.com" URL post by "@admin" on "My Collection" collection exists
