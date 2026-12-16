@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Pull a consistent copy of the production SQLite database to the local machine.
+#
+# Usage: bin/db-pull [database] [output]
+#   database  name in /rails/storage without extension (default: production)
+#   output    local path (default: tmp/<database>-<timestamp>.sqlite3)
+set -euo pipefail
+
+HOST="${KAMAL_HOST:-root@167.233.150.127}"
+DB="${1:-production}"
+OUT="${2:-tmp/${DB}-$(date +%Y%m%d-%H%M%S).sqlite3}"
+
+mkdir -p "$(dirname "$OUT")"
+
+# Uses sqlite's online .backup so the copy is consistent even while the app is writing.
+ssh "$HOST" bash -s -- "$DB" > "$OUT" <<'REMOTE'
+set -euo pipefail
+c=$(docker ps -q --filter label=service=pppond --filter label=role=web | head -1)
+[ -n "$c" ] || { echo "No running pppond web container" >&2; exit 1; }
+tmp="/tmp/db-pull-$$.sqlite3"
+docker exec "$c" sqlite3 "/rails/storage/$1.sqlite3" ".backup $tmp" >&2
+docker exec "$c" cat "$tmp"
+docker exec "$c" rm -f "$tmp" >&2
+REMOTE
+
+echo "Saved $(du -h "$OUT" | cut -f1) to $OUT"
