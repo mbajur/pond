@@ -4,13 +4,14 @@ module Components
       include Phlex::Rails::Helpers::FormWith
       include Phlex::Rails::Helpers::ButtonTo
 
-      def initialize(collection:)
+      def initialize(collection:, form_id: :collection_form)
         @collection = collection
+        @form_id = form_id
       end
 
       def view_template(&)
-        form_with(model: @collection, id: :collection_form) do |f|
-          f.text_field(:name, placeholder: "Collection name...", required: true, class: "w-full mb-4 text-2xl text-center py-10", autocomplete: "off", autofocus: true)
+        form_with(model: @collection, id: @form_id, data: { turbo_frame: "_top" }) do |f|
+          f.text_field(:name, id: name_field_id, placeholder: "Collection name...", required: true, class: "w-full mb-4 text-2xl text-center py-10", autocomplete: "off", autofocus: true)
 
           if @collection.persisted?
             div(class: "mb-6") do
@@ -50,6 +51,12 @@ module Components
             end
           end
         end
+      end
+
+      private
+
+      def name_field_id
+        @form_id.to_s == "collection_form" ? "collection_name" : "#{@form_id}_name"
       end
     end
   end

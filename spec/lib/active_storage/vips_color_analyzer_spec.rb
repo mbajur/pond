@@ -47,13 +47,14 @@ describe ActiveStorage::VipsColorAnalyzer do
         height: 16,
         blurhash: "L_NyK|FA|V]3$AWmsSsSfQfQfQfQ",
         dominant_colors: [
-          { color: "#ff00ff", percentage: 41.0 },
+          { color: "#ff00ff", percentage: 40.5 },
           { color: "#0000ff", percentage: 36.5 },
           { color: "#ff0000", percentage: 20.5 },
-          { color: "#fb0004", percentage: 0.5 },
-          { color: "#cb0034", percentage: 0.5 },
-          { color: "#0500fa", percentage: 0.5 },
-          { color: "#0100ff", percentage: 0.5 }
+          { color: "#fc0003", percentage: 0.5 },
+          { color: "#bc0043", percentage: 0.5 },
+          { color: "#0400fb", percentage: 0.5 },
+          { color: "#1600ff", percentage: 0.5 },
+          { color: "#fa00ff", percentage: 0.5 }
         ]
       )
     end

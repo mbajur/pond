@@ -1,6 +1,8 @@
 # typed: false
 # frozen_string_literal: true
 
+require "vips"
+
 module Image::Operation
   class Process < Trailblazer::Operation
     MAX_SIDE = 1280

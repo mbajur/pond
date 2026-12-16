@@ -17,10 +17,6 @@ class Views::Collections::Index < Views::Base
         @collections.each do |collection|
           render Components::Collections::Collection.new(collection: collection)
         end
-
-        if policy(@user).add_collection?
-          render Components::Collections::AddBtn.new(collection: Collection.new)
-        end
       end
     end
   end

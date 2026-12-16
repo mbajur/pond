@@ -14,6 +14,11 @@ module Components
           add_url_item if policy(Post::Url).new?
           add_text_item if policy(Post::Text).new?
           add_image_item if policy(Post::Image).new?
+
+          if policy(Collection).create?
+            DropdownMenuSeparator()
+            add_collection_item
+          end
         end
       end
     end
@@ -42,6 +47,17 @@ module Components
           remote_dialog_btn_url_value: new_text_posts_path(post_text: { collection_id: Current.collection&.id })
         }
       ) { "Text" }
+    end
+
+    def add_collection_item
+      DropdownMenuItem(
+        href: "#",
+        data_action: "click->remote-dialog-btn#openDialog:prevent",
+        data: {
+          controller: "remote-dialog-btn",
+          remote_dialog_btn_url_value: new_collection_path
+        }
+      ) { "Collection" }
     end
 
     def add_image_item

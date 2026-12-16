@@ -54,6 +54,7 @@ env:
     SCREENSHOTER_WS_URL: "ws://167.233.150.127:3000?token=LDDx1Q85lbj0"
     HOST: pond.st
     CDN_HOST: pond-as.global.ssl.fastly.net
+    APPSIGNAL_PUSH_API_KEY: 25745911-981b-465b-a024-85533d2f33fe
 
 # Aliases are triggered with "bin/kamal <alias>". You can overwrite arguments on invocation:
 # "bin/kamal logs -r job" will tail logs from the first server in the job section.
@@ -82,7 +83,7 @@ builder:
   #
   # # Pass arguments and secrets to the Docker build process
   # args:
-  #   RUBY_VERSION: ruby-3.4.5
+  #   RUBY_VERSION: ruby-3.4.13
   # secrets:
   #   - GITHUB_TOKEN
   #   - RAILS_MASTER_KEY
