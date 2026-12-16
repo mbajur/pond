@@ -1,7 +1,7 @@
 class CollectionsController < ApplicationController
   helper Fedipub::ServerHelper
 
-  before_action :authenticate_user!, only: %i[update destroy]
+  before_action :authenticate_user!, only: %i[new update destroy]
 
   def index
     ensure_public_profile!
@@ -38,6 +38,13 @@ class CollectionsController < ApplicationController
       format.html { render Views::Collections::Show.new(collection: @collection, pins: @pins, pagy: @pagy) }
       format.activitypub { render "fedipub/server/actors/show", formats: [ :activitypub ] }
     end
+  end
+
+  def new
+    @collection = Collection.new
+    authorize @collection, :create?
+
+    render Views::Collections::New.new(collection: @collection)
   end
 
   def create

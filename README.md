@@ -8,11 +8,11 @@ Federated social platform for aggregating links, discovering ideas, and gatherin
 
 ## Getting started
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. 
+These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
 
 ### Prerequisites
 
-- ruby 3.4.5
+- ruby 3.4.13
 - sqlite
 - (optional) docker - for running `browserless/chromium`
 

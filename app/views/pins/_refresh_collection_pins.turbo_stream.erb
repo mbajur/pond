@@ -1,0 +1,4 @@
+<%# Reloads the page when the user is currently viewing the collection the pin was added to. %>
+<% if referred_from_collection?(collection) %>
+  <turbo-stream action="refresh"></turbo-stream>
+<% end %>
