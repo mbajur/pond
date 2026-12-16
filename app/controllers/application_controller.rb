@@ -27,6 +27,18 @@ class ApplicationController < ActionController::Base
 
   private
 
+  # Whether the request was made from the given collection's show page.
+  # Relies on @referrer_action being set by the action.
+  def referred_from_collection?(collection)
+    return false if @referrer_action.blank? || collection.blank?
+
+    @referrer_action[:controller] == "collections" &&
+      @referrer_action[:action] == "show" &&
+      @referrer_action[:slug] == collection.to_param &&
+      @referrer_action[:user_id] == collection.user.to_param
+  end
+  helper_method :referred_from_collection?
+
   def pundit_user
     resume_session && current_user
   end
